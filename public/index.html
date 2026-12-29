@@ -176,6 +176,19 @@
         <p class="muted small" id="usageLine"></p>
       </div>
 
+      <div class="card">
+        <h3>الحساب</h3>
+        <p class="muted small" id="accountLine"></p>
+        <details>
+          <summary class="small">تغيير الباسورد</summary>
+          <div class="grid2">
+            <label>الباسورد الحالي <input type="password" id="curPass" autocomplete="current-password"></label>
+            <label>الباسورد الجديد <input type="password" id="newPass" autocomplete="new-password"></label>
+          </div>
+          <button class="ghost tiny" id="changePass">حفظ الباسورد الجديد</button>
+        </details>
+      </div>
+
       <div id="logBox" class="card hidden">
         <h3>سجل التشغيل</h3>
         <pre id="log" class="log"></pre>

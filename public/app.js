@@ -174,6 +174,7 @@
   function renderProject() {
     const p = state.project;
     if (!p) return;
+    if (state.user) $('#accountLine').textContent = state.user.email + (state.user.role === 'owner' ? ' — صاحب البرنامج' : '');
     $('#pTitle').textContent = p.title || 'قصة جديدة';
     $('#pIdea').textContent = p.idea || '';
     $('#pMusic').checked = !!p.music;
@@ -339,6 +340,14 @@
         setTimeout(function () { b.textContent = old; }, 1500);
       } catch (e) { alert('مش قادر أنسخ، اختار النص وانسخه بإيدك'); }
     });
+  });
+
+  $('#changePass').addEventListener('click', async function () {
+    try {
+      await api('/api/password', { method: 'POST', body: { current: $('#curPass').value, next: $('#newPass').value } });
+      $('#curPass').value = ''; $('#newPass').value = '';
+      alert('اتغير الباسورد');
+    } catch (e) { alert(e.message); }
   });
 
   // ---------- polling ----------

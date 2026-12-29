@@ -152,6 +152,19 @@ app.post('/api/logout', function (req, res) {
   res.json({ ok: true });
 });
 
+app.post('/api/password', requireUser, function (req, res) {
+  const cur = String(req.body.current || '');
+  const next = String(req.body.next || '');
+  if (!auth.checkPassword(req.user, cur)) return res.status(400).json({ error: 'الباسورد الحالي غلط' });
+  if (next.length < 6) return res.status(400).json({ error: 'الباسورد الجديد لازم 6 حروف على الأقل' });
+  const h = require('./lib/auth');
+  const { hashPassword } = require('./lib/auth');
+  const { salt, hash } = hashPassword(next);
+  req.user.salt = salt; req.user.hash = hash;
+  store.save();
+  res.json({ ok: true });
+});
+
 app.get('/api/me', function (req, res) {
   const u = currentUser(req);
   res.json({ user: auth.publicUser(u) });
