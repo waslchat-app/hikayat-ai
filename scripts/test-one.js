@@ -1,0 +1,21 @@
+process.env.DATA_DIR = '/tmp/hk-test-data';
+const path = require('path');
+const fs = require('fs');
+const ass = require('../lib/ass');
+const render = require('../lib/render');
+const styles = require('../lib/styles');
+(async function () {
+  const dir = '/tmp/hk-test-data/media/test_my8jb39x';
+  const img = path.join(dir, 'scene_0.jpg');
+  const wav = path.join(dir, 'scene_0.wav');
+  const dur = await render.ffprobeDuration(wav);
+  const text = 'تخيل معايا: حد لقى شنطة في تاكسي، ولما فتحها لقى حاجة متخصهوش خالص.';
+  const st = styles.get(process.env.STYLE || 'cinematic');
+  const events = ass.sceneEvents(text, dur);
+  fs.writeFileSync(path.join(dir, 'one.ass'), ass.buildAss(events, st.captions));
+  const out = path.join(dir, 'one.mp4');
+  await render.renderScene({ image: img, audio: wav, duration: dur, ass: path.join(dir,'one.ass'), out: out, width: 1080, height: 1920, fps: 25, crf: 24, grade: st.grade, zoomIn: true, grain: true });
+  await render.ff(['-y', '-ss', '2.0', '-i', out, '-frames:v', '1', path.join(dir, 'one_frame.png')]);
+  const st2 = await render.ffprobeDuration(out);
+  console.log('ok', out, st2.toFixed(2));
+})().catch(e => { console.error('FAIL', e.message); process.exit(1); });

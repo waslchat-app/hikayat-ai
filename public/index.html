@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حكايات AI — قصص وفيديوهات بالعامية المصرية</title>
+<meta name="theme-color" content="#140f1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">ح</div>
+      <div>
+        <div class="brand-name">حكايات AI</div>
+        <div class="brand-sub">قصص وفيديوهات بالعامية المصرية</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="modeBadge" class="badge hidden"></span>
+      <button id="logoutBtn" class="ghost hidden">خروج</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="view-auth" class="view hidden">
+      <div class="card auth-card">
+        <h1>ادخل عشان تبدأ</h1>
+        <p class="muted">سجل بإيميل وباسورد. المشاريع والفيديوهات بتتحفظ على حسابك.</p>
+        <div class="tabs">
+          <button class="tab active" data-tab="login">دخول</button>
+          <button class="tab" data-tab="signup">حساب جديد</button>
+        </div>
+        <form id="authForm" class="stack">
+          <label>الإيميل
+            <input type="email" id="authEmail" autocomplete="username" required placeholder="name@example.com">
+          </label>
+          <label>الباسورد
+            <input type="password" id="authPass" autocomplete="current-password" required minlength="6" placeholder="6 حروف على الأقل">
+          </label>
+          <div id="nameWrap" class="hidden">
+            <label>اسمك (اختياري)
+              <input type="text" id="authName" placeholder="اسمك">
+            </label>
+          </div>
+          <button type="submit" class="primary" id="authSubmit">دخول</button>
+          <div id="authError" class="error hidden"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-home" class="view hidden">
+      <div class="card">
+        <h2>قصة جديدة</h2>
+        <p class="muted">اكتب فكرة بسيطة، أو اختار واحدة من تحت. البرنامج يكتب السكربت ويقسمه مشاهد ويعمل الصور والتعليق والفيديو.</p>
+        <textarea id="idea" rows="3" placeholder="مثال: حد لقى شنطة في تاكسي، ولما فتحها لقى حاجة متخصهوش خالص"></textarea>
+        <div id="ideaChips" class="chips"></div>
+        <div class="grid2">
+          <label>نوع القصة
+            <select id="genre"></select>
+          </label>
+          <label>طول الفيديو
+            <select id="length">
+              <option value="30" selected>حوالي ٣٠ ثانية</option>
+              <option value="60">حوالي ٦٠ ثانية</option>
+              <option value="180">حوالي ٣ دقايق</option>
+              <option value="300">حوالي ٥ دقايق</option>
+            </select>
+          </label>
+          <label>صوت التعليق
+            <select id="voice"></select>
+          </label>
+          <label>شكل الفيديو
+            <select id="style"></select>
+          </label>
+          <label>جودة الفيديو
+            <select id="quality">
+              <option value="hd" selected>1080×1920 (جاهز للنشر)</option>
+              <option value="fast">720×1280 (أسرع للتجربة)</option>
+            </select>
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="music"> موسيقى خلفية خفيفة (مولّدة، تجريبية)
+        </label>
+        <button class="primary big" id="createBtn">اعمل القصة والفيديو</button>
+        <p class="muted small">الشغل بيشتغل في الخلفية: تقدر تقفل الصفحة وترجع تلاقي الفيديو. الفيديوهات الطويلة بتاخد وقت أطول بكتير على السيرفر المجاني.</p>
+        <div id="homeError" class="error hidden"></div>
+      </div>
+
+      <h2 class="section-title">مشاريعي</h2>
+      <div id="projectList" class="project-list"></div>
+    </section>
+
+    <section id="view-project" class="view hidden">
+      <div class="row between">
+        <button class="ghost" id="backBtn">→ رجوع</button>
+        <button class="ghost danger" id="deleteBtn">حذف المشروع</button>
+      </div>
+
+      <div class="card">
+        <h2 id="pTitle">—</h2>
+        <p class="muted" id="pIdea"></p>
+        <div id="jobBox" class="job hidden">
+          <div class="job-top">
+            <span id="jobStep">—</span>
+            <span id="jobPct">0%</span>
+          </div>
+          <div class="bar"><div id="jobBar"></div></div>
+          <div id="jobErr" class="error hidden"></div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="runBtn">اعمل كل حاجة</button>
+          <button class="ghost" id="scriptBtn">السكربت بس</button>
+          <button class="ghost" id="imagesBtn">الصور</button>
+          <button class="ghost" id="voiceBtn">الصوت</button>
+          <button class="ghost" id="renderBtn">الفيديو</button>
+        </div>
+        <div class="row wrap gap8 small muted">
+          <label class="check inline">طول
+            <select id="pLength" class="mini">
+              <option value="30">٣٠ ثانية</option>
+              <option value="60">٦٠ ثانية</option>
+              <option value="180">٣ دقايق</option>
+              <option value="300">٥ دقايق</option>
+            </select>
+          </label>
+          <label class="check inline">شكل
+            <select id="pStyle" class="mini"></select>
+          </label>
+          <label class="check inline"><input type="checkbox" id="pMusic"> موسيقى</label>
+          <label class="check inline">جودة
+            <select id="pQuality" class="mini">
+              <option value="hd">1080p</option>
+              <option value="fast">720p</option>
+            </select>
+          </label>
+          <label class="check inline">صوت
+            <select id="pVoice" class="mini"></select>
+          </label>
+          <button class="ghost tiny" id="saveSettings">حفظ الإعدادات</button>
+        </div>
+      </div>
+
+      <div id="videoBox" class="card hidden">
+        <h3>الفيديو</h3>
+        <video id="video" controls playsinline preload="metadata"></video>
+        <div class="row gap8 wrap">
+          <a id="downloadLink" class="primary btn" download>تنزيل MP4</a>
+          <a id="srtLink" class="ghost btn" download>تنزيل الترجمة SRT</a>
+          <span class="muted small" id="videoMeta"></span>
+        </div>
+      </div>
+
+      <div id="scenes"></div>
+
+      <div id="publishBox" class="card hidden">
+        <div class="row between">
+          <h3>كابشن جاهز للنشر</h3>
+          <button type="button" class="ghost tiny" id="copyAll">انسخ الكل</button>
+        </div>
+        <p class="muted small">انسخه زي ما هو في تيك توك ويوتيوب شورتس.</p>
+        <label>عنوان الفيديو <button type="button" class="ghost tiny copy" data-copy="pubTitle">نسخ</button>
+          <input id="pubTitle" type="text" readonly>
+        </label>
+        <label>الوصف <button type="button" class="ghost tiny copy" data-copy="pubDesc">نسخ</button>
+          <textarea id="pubDesc" rows="4" readonly></textarea>
+        </label>
+        <label>هاشتاجات <button type="button" class="ghost tiny copy" data-copy="pubTags">نسخ</button>
+          <input id="pubTags" type="text" readonly>
+        </label>
+        <p class="muted small" id="usageLine"></p>
+      </div>
+
+      <div id="logBox" class="card hidden">
+        <h3>سجل التشغيل</h3>
+        <pre id="log" class="log"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot muted small">
+    <span id="footMode"></span>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
