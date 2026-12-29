@@ -360,6 +360,15 @@ app.use('/media', express.static(path.join(DATA_DIR, 'media'), { maxAge: '1h' })
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.get('*', function (req, res) { res.sendFile(path.join(__dirname, 'public', 'index.html')); });
 
-app.listen(PORT, function () {
-  console.log('Hikayat AI on :' + PORT + ' | gemini key: ' + (gemini.isLive() ? 'set' : 'missing') + ' | data: ' + DATA_DIR);
-});
+store.init()
+  .then(function (r) {
+    console.log('state backend: ' + r.backend);
+  })
+  .catch(function (e) {
+    console.error('state init failed, falling back to the local file: ' + e.message);
+  })
+  .finally(function () {
+    app.listen(PORT, function () {
+      console.log('Hikayat AI on :' + PORT + ' | gemini key: ' + (gemini.isLive() ? 'set' : 'missing') + ' | groq: ' + (process.env.GROQ_API_KEY ? 'set' : 'missing') + ' | data: ' + DATA_DIR);
+    });
+  });
