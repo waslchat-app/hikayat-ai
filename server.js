@@ -173,7 +173,7 @@ app.get('/api/me', function (req, res) {
 app.get('/api/meta', requireUser, function (req, res) {
   res.json({
     user: auth.publicUser(req.user),
-    mode: gemini.isLive() ? 'live' : 'demo',
+    mode: gemini.isLive() ? 'gemini' : 'free',
     imageProvider: require('./lib/images').IMAGE_PROVIDER,
     models: { text: gemini.TEXT_MODEL, tts: gemini.TTS_MODEL, image: gemini.IMAGE_MODEL },
     ideas: IDEAS, genres: GENRES, voices: VOICES,

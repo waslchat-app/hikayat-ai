@@ -39,11 +39,11 @@
   function setModeBadge(mode) {
     const b = $('#modeBadge');
     b.classList.remove('hidden');
-    if (mode === 'live') { b.textContent = 'وضع AI'; b.classList.remove('demo'); }
-    else { b.textContent = 'وضع تجربة'; b.classList.add('demo'); }
-    $('#footMode').textContent = mode === 'live'
-      ? 'السكربت والتعليق من Gemini. الصور من خدمة صور مجانية.'
-      : 'وضع التجربة: سكربت من قوالب مكتوبة وصور بديلة، مفيش AI شغال.';
+    if (mode === 'gemini') { b.textContent = 'AI — Gemini'; b.classList.remove('demo'); }
+    else { b.textContent = 'AI مجاني'; b.classList.add('demo'); }
+    $('#footMode').textContent = mode === 'gemini'
+      ? 'السكربت والتعليق من Gemini، والصور من خدمة صور مجانية. المشاريع مؤقتة على السيرفر المجاني — نزّل الفيديو على طول.'
+      : 'السكربت من مولّد نص مجاني بدون مفتاح، والتعليق بصوت Google، والصور من خدمة صور مجانية. المشاريع مؤقتة على السيرفر المجاني — نزّل الفيديو على طول.';
   }
 
   // ---------- auth ----------
