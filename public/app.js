@@ -183,6 +183,22 @@
     $('#pStyle').value = p.style || 'cinematic';
     if (p.voice) $('#pVoice').value = p.voice;
 
+    const srcLine = {
+      gemini: 'السكربت ده مكتوب بـ AI (Gemini).',
+      groq: 'السكربت ده مكتوب بـ AI (Groq مجاني).',
+      pollinations: 'السكربت ده مكتوب بـ AI (خدمة نص مجانية).',
+      free: 'السكربت ده مكتوب بـ AI (خدمة مجانية).',
+      template: 'تنبيه: السكربت ده من قوالب جاهزة مكتوبة، مش من AI.'
+    }[p.scriptSource];
+    const srcBox = $('#srcNotice');
+    if (srcBox) {
+      if (srcLine) {
+        srcBox.textContent = srcLine;
+        srcBox.classList.remove('hidden');
+        srcBox.className = p.scriptSource === 'template' ? 'error' : 'notice';
+      } else srcBox.classList.add('hidden');
+    }
+
     const job = p.job || {};
     const box = $('#jobBox');
     if (job.state === 'running' || job.state === 'queued') {

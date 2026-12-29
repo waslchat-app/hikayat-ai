@@ -59,6 +59,7 @@ function publicProject(p) {
     id: p.id, title: p.title, idea: p.idea, genre: p.genre, sceneCount: p.sceneCount,
     voice: p.voice, quality: p.quality, music: !!p.music, mode: p.mode, stage: p.stage,
     length: p.length || '30', style: p.style || 'cinematic',
+    scriptSource: p.scriptSource || null,
     logline: p.logline, description: p.description, youtubeTitle: p.youtubeTitle, hashtags: p.hashtags,
     scenes: (p.scenes || []).map(function (s, i) {
       return {
